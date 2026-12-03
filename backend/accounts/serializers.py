@@ -48,7 +48,7 @@ class LoginSerializer(TokenObtainPairSerializer):
 
     def validate(self, attrs):
         attrs[self.username_field] = attrs[self.username_field].strip().lower()
-        data = super().validate(attrs)
+        data = super().validate(attrs) 
         data["user"] = UserSerializer(self.user).data
         return data
 
